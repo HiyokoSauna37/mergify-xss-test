@@ -1,12 +1,11 @@
 queue_rules:
-  - name: default
-    merge_conditions:
-      - "#approved-reviews-by>=1"
+  - name: "H1MARKER-queue-<b>rule</b>"
+    merge_conditions: []
 
 pull_request_rules:
-  - name: Automatic merge on approval
+  - name: "H1MARKER-rule-<i>auto</i>"
     conditions:
-      - "#approved-reviews-by>=1"
+      - label=H1MARKER-queue-me
     actions:
-      merge:
-        method: merge
+      queue:
+        name: "H1MARKER-queue-<b>rule</b>"
